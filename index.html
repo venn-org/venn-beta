@@ -233,6 +233,9 @@
     }
     .avatar-36 { width: 36px; height: 36px; font-size: 13px; }
     .avatar-28 { width: 28px; height: 28px; font-size: 10px; }
+    /* Venn's own avatar in the chat: the logo mark instead of a letter */
+    .avatar-logo { background: #fff; border: 1px solid var(--mist); }
+    .avatar-logo svg { width: 74%; height: auto; display: block; }
     .icon-btn { width: 44px; height: 44px; border: 0; background: none; color: var(--ink); padding: 0; cursor: pointer; }
     .progress-row { display: flex; justify-content: space-between; }
     .track { height: 6px; border-radius: 50px; background: var(--mist); }
@@ -448,7 +451,9 @@
                   <button type="button" class="icon-btn" aria-label="Back">
                     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
                   </button>
-                  <div class="avatar avatar-36" aria-hidden="true">V</div>
+                  <div class="avatar avatar-36 avatar-logo" aria-hidden="true">
+                    <svg viewBox="0 0 35 22" fill="none"><circle cx="11" cy="11" r="11" fill="#335CFF" opacity=".9"/><circle cx="24" cy="11" r="11" fill="#8A5BFF" opacity=".85"/></svg>
+                  </div>
                   <div style="flex:1;">
                     <div style="font-weight:700;">Venn</div>
                     <div style="font-size:12px;color:var(--green);">your flatmate matchmaker</div>
@@ -467,16 +472,22 @@
 
               <div class="thread">
                 <div class="msg">
-                  <div class="avatar avatar-28" aria-hidden="true">V</div>
+                  <div class="avatar avatar-28 avatar-logo" aria-hidden="true">
+                    <svg viewBox="0 0 35 22" fill="none"><circle cx="11" cy="11" r="11" fill="#335CFF" opacity=".9"/><circle cx="24" cy="11" r="11" fill="#8A5BFF" opacity=".85"/></svg>
+                  </div>
                   <div class="bubble">Okay, real talk. When does your day usually end? 🌙</div>
                 </div>
                 <div class="msg-me"><div class="bubble-me">Night owl, easily 2am</div></div>
                 <div class="msg">
-                  <div class="avatar avatar-28" aria-hidden="true">V</div>
+                  <div class="avatar avatar-28 avatar-logo" aria-hidden="true">
+                    <svg viewBox="0 0 35 22" fill="none"><circle cx="11" cy="11" r="11" fill="#335CFF" opacity=".9"/><circle cx="24" cy="11" r="11" fill="#8A5BFF" opacity=".85"/></svg>
+                  </div>
                   <div class="bubble">Noted. Your future flatmate won't judge your 2am Maggi.</div>
                 </div>
                 <div class="msg">
-                  <div class="avatar avatar-28" aria-hidden="true">V</div>
+                  <div class="avatar avatar-28 avatar-logo" aria-hidden="true">
+                    <svg viewBox="0 0 35 22" fill="none"><circle cx="11" cy="11" r="11" fill="#335CFF" opacity=".9"/><circle cx="24" cy="11" r="11" fill="#8A5BFF" opacity=".85"/></svg>
+                  </div>
                   <div class="bubble">How clean do you keep shared spaces?</div>
                 </div>
                 <div class="widget">
@@ -492,7 +503,9 @@
                   </div>
                 </div>
                 <div class="msg">
-                  <div class="avatar avatar-28" aria-hidden="true">V</div>
+                  <div class="avatar avatar-28 avatar-logo" aria-hidden="true">
+                    <svg viewBox="0 0 35 22" fill="none"><circle cx="11" cy="11" r="11" fill="#335CFF" opacity=".9"/><circle cx="24" cy="11" r="11" fill="#8A5BFF" opacity=".85"/></svg>
+                  </div>
                   <div class="bubble">Guests and house parties?</div>
                 </div>
                 <div class="chips">
@@ -501,7 +514,9 @@
                   <button type="button" class="chip">Rarely</button>
                 </div>
                 <div class="msg">
-                  <div class="avatar avatar-28" aria-hidden="true">V</div>
+                  <div class="avatar avatar-28 avatar-logo" aria-hidden="true">
+                    <svg viewBox="0 0 35 22" fill="none"><circle cx="11" cy="11" r="11" fill="#335CFF" opacity=".9"/><circle cx="24" cy="11" r="11" fill="#8A5BFF" opacity=".85"/></svg>
+                  </div>
                   <div class="typing" role="img" aria-label="Venn is typing">
                     <span style="animation-delay:0s"></span><span style="animation-delay:.2s"></span><span style="animation-delay:.4s"></span>
                   </div>
