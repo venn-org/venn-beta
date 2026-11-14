@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /onboarding.html
+Disallow: /signup.html
 
 Sitemap: https://venn-tau.vercel.app/sitemap.xml

@@ -1,7 +1,7 @@
 {
   "name": "Venn — Find your flatmate",
   "short_name": "Venn",
-  "description": "Flatmate matching for Mumbai, Navi Mumbai & Pune",
+  "description": "Flatmate matching for Mumbai — matched on how you actually live",
   "start_url": "/",
   "display": "standalone",
   "orientation": "portrait",
