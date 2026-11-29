@@ -45,8 +45,8 @@ h1.big{font-size:46px !important}
 .sec{padding-top:72px !important;padding-bottom:72px !important}
 .hero{padding-top:120px !important}
 .band{padding:48px 20px !important}
-.three-track{position:relative}
-.three.stacked{position:sticky;top:24px}
+.how-track{position:relative}
+.band.stacked{position:sticky;top:96px}
 .three.stacked>.rv{position:absolute;inset:0;margin:0;animation:none !important;transition:transform .5s cubic-bezier(.22,1,.36,1),opacity .5s cubic-bezier(.22,1,.36,1),box-shadow .5s}
 .three.stacked>.rv.card-front{transform:none;opacity:1;z-index:3;box-shadow:0 20px 48px rgba(20,22,27,0.35)}
 .three.stacked>.rv.card-next{transform:translateY(16px) scale(0.95);opacity:0.7;z-index:2}
@@ -220,12 +220,12 @@ a:hover .arr{transform:rotate(45deg)}
 </section>
 
 <section id="how" class="wrap" style="padding-bottom: 112px">
+<div class="how-track">
 <div class="band" style="background: #14161B; border-radius: 32px; padding: 72px 48px 48px; display: flex; flex-direction: column; align-items: center; gap: 48px">
 <div style="text-align: center; display: flex; flex-direction: column; gap: 12px; align-items: center">
 <span style="font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: 0.16em; color: #A9B6FF">• HOW IT WORKS</span>
 <h2 class="h2 rv" style="margin: 0; font-weight: 600; font-size: 48px; letter-spacing: -0.04em; line-height: 1.08; color: #FFFFFF">Finding a flatmate, <span style="color: #8FA6FF">made easier.</span></h2>
 </div>
-<div class="three-track" style="width: 100%">
 <div class="three" style="width: 100%">
 <div class="rv lift" style="background: #FFFFFF; border-radius: 24px; padding: 24px; display: flex; flex-direction: column; gap: 18px">
 <div style="background: #F2F3F7; border-radius: 16px; padding: 16px; display: flex; flex-wrap: wrap; gap: 8px; min-height: 120px; align-content: center">
@@ -402,9 +402,10 @@ document.addEventListener('touchstart', function(){}, {passive:true});
   video.addEventListener('ended', function(){ btn.classList.remove('hidden'); });
 })();
 (function(){
-  var track = document.querySelector('.three-track');
+  var track = document.querySelector('.how-track');
+  var band = document.querySelector('.band');
   var three = document.querySelector('.three');
-  if(!track || !three) return;
+  if(!track || !band || !three) return;
   var cards = Array.prototype.slice.call(three.children);
   if(!cards.length) return;
   var mq = window.matchMedia('(max-width:860px)');
@@ -414,6 +415,7 @@ document.addEventListener('touchstart', function(){}, {passive:true});
 
   function measure(){
     three.classList.remove('stacked');
+    band.classList.remove('stacked');
     track.style.height = '';
     three.style.height = '';
     var max = 0;
@@ -455,15 +457,18 @@ document.addEventListener('touchstart', function(){}, {passive:true});
 
   function setup(){
     measure();
-    three.classList.add('stacked');
     three.style.height = cardH + 'px';
-    track.style.height = (cardH * cards.length) + 'px';
+    three.classList.add('stacked');
+    band.classList.add('stacked');
+    var bandH = band.getBoundingClientRect().height;
+    track.style.height = (bandH + cardH * (cards.length - 1)) + 'px';
     activeIndex = -1;
     updateStack();
   }
 
   function teardown(){
     three.classList.remove('stacked');
+    band.classList.remove('stacked');
     three.style.height = '';
     track.style.height = '';
     cards.forEach(function(c){ c.classList.remove('card-front','card-next','card-back','card-exited'); });
