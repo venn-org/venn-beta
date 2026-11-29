@@ -64,8 +64,6 @@ h1.big{font-size:46px !important}
 @media (max-width:860px){.spin{width:280px !important;height:592px !important}.stage{height:720px !important}}
 @keyframes v-up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 @keyframes v-down{from{opacity:0;transform:translate(-50%,-16px)}to{opacity:1;transform:translateX(-50%)}}
-@keyframes v-pop{0%{opacity:0;transform:scale(.6)}70%{transform:scale(1.06)}100%{opacity:1;transform:scale(1)}}
-@keyframes v-rv{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
 .in{animation:v-up .8s cubic-bezier(.22,1,.36,1) both}
 .d1{animation-delay:.1s}.d2{animation-delay:.2s}.d3{animation-delay:.35s}.d4{animation-delay:.5s}
 .navin{animation:v-down .7s cubic-bezier(.22,1,.36,1) both}
@@ -74,14 +72,15 @@ h1.big{font-size:46px !important}
 .orb{animation:v-orb 12s ease-in-out infinite}.o2{animation-delay:-6s}
 .lift,.btn,.vid{transition:transform .25s cubic-bezier(.22,1,.36,1),translate .25s cubic-bezier(.22,1,.36,1),box-shadow .25s}
 .lift:hover{translate:0 -6px;box-shadow:0 12px 30px rgba(20,22,27,0.12)}
+.lift:active{transform:scale(0.97)}
 .btn:hover{transform:translateY(-2px) scale(1.02)}
 .btn:active{transform:scale(.98)}
 .vid:hover{scale:1.01}
-@supports (animation-timeline: view()){
-.rv{animation:v-rv linear both;animation-timeline:view();animation-range:entry 0% entry 60%}
-.pop{animation:v-pop linear both;animation-timeline:view();animation-range:entry 10% entry 70%}
-}
-@media (prefers-reduced-motion: reduce){.orb,.in,.navin,.rv,.pop{animation:none !important}.lift:hover{translate:none}.btn:hover{transform:none}}
+.rv{opacity:0;transform:translateY(40px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)}
+.rv.in-view{opacity:1;transform:none}
+.pop{opacity:0;transform:scale(.6);transition:opacity .5s cubic-bezier(.34,1.56,.64,1),transform .5s cubic-bezier(.34,1.56,.64,1)}
+.pop.in-view{opacity:1;transform:scale(1)}
+@media (prefers-reduced-motion: reduce){.orb,.in,.navin{animation:none !important}.rv,.pop{transition:none !important;opacity:1 !important;transform:none !important}.lift:hover{translate:none}.lift:active{transform:none}.btn:hover{transform:none}}
 .herobg{position:absolute;inset:0;background-image:url(/assets/hero.jpg);background-size:cover;background-position:center 60%}
 .grain{position:absolute;inset:0;background-image:url(/assets/grain.png);background-size:256px;opacity:0.09;mix-blend-mode:overlay;pointer-events:none}
 @supports (animation-timeline: scroll()){.herobg{animation:v-par linear both;animation-timeline:scroll(root);animation-range:0 900px}}
@@ -94,6 +93,13 @@ h1.big{font-size:46px !important}
 @keyframes h-shine{0%,70%{transform:translateX(-120%) skewX(-20deg)}100%{transform:translateX(320%) skewX(-20deg)}}
 @keyframes h-wheel{0%{transform:translateY(0);opacity:1}80%{transform:translateY(12px);opacity:0}100%{opacity:0}}
 @keyframes h-grain{0%{background-position:0 0}25%{background-position:-60px 40px}50%{background-position:80px -30px}75%{background-position:-20px -70px}100%{background-position:0 0}}
+.navin.solid{background:rgba(255,255,255,0.92);border-color:rgba(230,232,238,0.9);box-shadow:inset 0 1px 0 rgba(255,255,255,0.8),0 8px 24px rgba(20,22,27,0.10);top:12px}
+@keyframes vid-ping{0%{box-shadow:0 0 0 0 rgba(255,255,255,0.35)}100%{box-shadow:0 0 0 20px rgba(255,255,255,0)}}
+.vid-play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:84px;height:84px;border-radius:50%;background:rgba(20,22,27,0.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;border:2px solid rgba(255,255,255,0.45);cursor:pointer;padding:0;animation:vid-ping 2.2s ease-out infinite;transition:transform .25s cubic-bezier(.22,1,.36,1),background .25s}
+.vid-play svg{margin-left:4px}
+.vid-wrap:hover .vid-play{transform:translate(-50%,-50%) scale(1.08);background:rgba(51,92,255,0.85)}
+.vid-play.hidden{opacity:0;pointer-events:none;animation:none}
+@media (prefers-reduced-motion: reduce){.vid-play{animation:none}}
 @keyframes h-out{to{opacity:0;transform:translateY(-80px) scale(0.96);filter:blur(6px)}}
 @keyframes h-cue{to{opacity:0}}
 .herobg{animation:h-kb 2.4s cubic-bezier(.22,1,.36,1) both}
@@ -123,7 +129,7 @@ a:hover .arr{transform:rotate(45deg)}
 <a class="cue" href="#how" aria-label="Scroll down" style="position: absolute; left: 50%; bottom: 28px; transform: translateX(-50%); z-index: 3; display: flex; flex-direction: column; align-items: center; gap: 8px; text-decoration: none; color: #FFFFFF; font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.16em"><span style="width: 24px; height: 38px; border: 1.5px solid rgba(255,255,255,0.85); border-radius: 50px; display: flex; justify-content: center; padding-top: 7px; box-sizing: border-box"><span class="wheel" style="width: 3px; height: 7px; border-radius: 50px; background: #FFFFFF"></span></span>SCROLL</a>
 <div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20,22,27,0.10) 0%, rgba(20,22,27,0) 40%, rgba(20,22,27,0) 55%, rgba(20,22,27,0.5) 100%)"></div>
 
-<nav class="navin" aria-label="Main" style="position: absolute; top: 20px; left: 50%; transform: translateX(-50%); width: calc(100% - 40px); max-width: 1000px; z-index: 5; background: linear-gradient(135deg, rgba(255,255,255,0.28), rgba(255,255,255,0.08)); backdrop-filter: blur(18px) saturate(160%); -webkit-backdrop-filter: blur(18px) saturate(160%); border: 1px solid rgba(255,255,255,0.45); border-radius: 50px; padding: 8px 8px 8px 24px; box-sizing: border-box; display: flex; justify-content: space-between; align-items: center; box-shadow: inset 0 1px 0 rgba(255,255,255,0.6), 0 8px 32px rgba(20,22,27,0.12)">
+<nav class="navin" aria-label="Main" style="position: fixed; top: 20px; left: 50%; transform: translateX(-50%); width: calc(100% - 40px); max-width: 1000px; z-index: 50; background: linear-gradient(135deg, rgba(255,255,255,0.28), rgba(255,255,255,0.08)); backdrop-filter: blur(18px) saturate(160%); -webkit-backdrop-filter: blur(18px) saturate(160%); border: 1px solid rgba(255,255,255,0.45); border-radius: 50px; padding: 8px 8px 8px 24px; box-sizing: border-box; display: flex; justify-content: space-between; align-items: center; box-shadow: inset 0 1px 0 rgba(255,255,255,0.6), 0 8px 32px rgba(20,22,27,0.12); transition: background .35s ease, box-shadow .35s ease, border-color .35s ease, top .35s ease">
 <a href="#top" style="font-weight: 700; font-size: 24px; letter-spacing: -0.04em; color: #14161B; text-decoration: none">venn</a>
 <div class="navlinks">
 <a href="#how" style="font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #14161B; text-decoration: none">HOW IT WORKS</a>
@@ -270,10 +276,10 @@ a:hover .arr{transform:rotate(45deg)}
 </div>
 <div style="display: flex; flex-direction: column; gap: 10px; align-items: center; background: #FFFFFF; border-radius: 24px; padding: 28px 16px; box-shadow: 0 4px 24px rgba(20,22,27,0.08)">
 <span style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.16em; color: #3A2FD6; margin-bottom: 4px">YOU BOTH</span>
-<span class="pop" style="background: linear-gradient(90deg, #335CFF, #8A5BFF); color: #FFFFFF; border-radius: 50px; padding: 8px 14px; font-size: 14px; font-weight: 600">Asleep by midnight</span>
-<span class="pop" style="background: linear-gradient(90deg, #335CFF, #8A5BFF); color: #FFFFFF; border-radius: 50px; padding: 8px 14px; font-size: 14px; font-weight: 600">Dishes same day</span>
-<span class="pop" style="background: linear-gradient(90deg, #335CFF, #8A5BFF); color: #FFFFFF; border-radius: 50px; padding: 8px 14px; font-size: 14px; font-weight: 600">Guests on weekends only</span>
-<span class="pop" style="background: linear-gradient(90deg, #335CFF, #8A5BFF); color: #FFFFFF; border-radius: 50px; padding: 8px 14px; font-size: 14px; font-weight: 600">No smoking inside</span>
+<span class="pop" style="transition-delay: 0s; background: linear-gradient(90deg, #335CFF, #8A5BFF); color: #FFFFFF; border-radius: 50px; padding: 8px 14px; font-size: 14px; font-weight: 600">Asleep by midnight</span>
+<span class="pop" style="transition-delay: 0.1s; background: linear-gradient(90deg, #335CFF, #8A5BFF); color: #FFFFFF; border-radius: 50px; padding: 8px 14px; font-size: 14px; font-weight: 600">Dishes same day</span>
+<span class="pop" style="transition-delay: 0.2s; background: linear-gradient(90deg, #335CFF, #8A5BFF); color: #FFFFFF; border-radius: 50px; padding: 8px 14px; font-size: 14px; font-weight: 600">Guests on weekends only</span>
+<span class="pop" style="transition-delay: 0.3s; background: linear-gradient(90deg, #335CFF, #8A5BFF); color: #FFFFFF; border-radius: 50px; padding: 8px 14px; font-size: 14px; font-weight: 600">No smoking inside</span>
 </div>
 <div style="display: flex; flex-direction: column; gap: 10px; align-items: center">
 <span style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.16em; color: #5A6072; margin-bottom: 4px">ONLY THEM</span>
@@ -289,10 +295,15 @@ a:hover .arr{transform:rotate(45deg)}
 <span style="font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: 0.16em; color: #3A2FD6">• SEE IT IN 30 SECONDS</span>
 <h2 class="h2 rv" style="margin: 0; font-weight: 600; font-size: 48px; letter-spacing: -0.04em; line-height: 1.08">Flat-hunting is mostly guessing.</h2>
 </div>
-<video class="rv" src="/assets/venn-30s.mp4" poster="/assets/ad-poster.jpg" controls playsinline preload="metadata" style="position: relative; width: 100%; max-width: 1040px; aspect-ratio: 16 / 9; border: 0; border-radius: 28px; overflow: hidden; padding: 0; background: #E6E8EE; box-shadow: 0 4px 24px rgba(20,22,27,0.12); display: block"></video>
+<div class="vid-wrap rv" style="position: relative; width: 100%; max-width: 1040px">
+<video id="ad-video" src="/assets/venn-30s.mp4" poster="/assets/ad-poster.jpg" controls playsinline preload="metadata" style="position: relative; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 28px; overflow: hidden; padding: 0; background: #E6E8EE; box-shadow: 0 4px 24px rgba(20,22,27,0.12); display: block"></video>
+<button class="vid-play" aria-label="Play video" type="button"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="#FFFFFF"><path d="M8 5v14l11-7z"/></svg></button>
+</div>
 </section>
 
 <section style="position: relative; overflow: hidden; border-radius: 28px; padding: 112px 24px; text-align: center; background: linear-gradient(180deg, #FCFCFD 0%, #E6EDFF 30%, #8FB0FF 100%)">
+<div aria-hidden="true" class="orb" style="position: absolute; top: -140px; left: -120px; width: 420px; height: 420px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #335CFF, #8A5BFF 60%, rgba(138,91,255,0) 72%); filter: blur(50px); opacity: 0.35; z-index: 0"></div>
+<div aria-hidden="true" class="orb o2" style="position: absolute; bottom: -120px; right: -100px; width: 380px; height: 380px; border-radius: 50%; background: radial-gradient(circle at 65% 65%, #8A5BFF, #3A2FD6 55%, rgba(58,47,214,0) 72%); filter: blur(50px); opacity: 0.3; z-index: 0"></div>
 <div aria-hidden="true" style="position: absolute; left: 10%; bottom: -60px; width: 80%; height: 240px; border-radius: 50%; background: radial-gradient(ellipse at center, rgba(255,255,255,0.9), rgba(255,255,255,0) 68%); filter: blur(10px)"></div>
 <div style="position: relative; display: flex; flex-direction: column; align-items: center; gap: 22px">
 <h2 class="h2 rv" style="margin: 0; font-weight: 600; font-size: 64px; line-height: 1.02; letter-spacing: -0.045em; max-width: 760px">Your next flatmate is already looking.</h2>
@@ -323,6 +334,7 @@ a:hover .arr{transform:rotate(45deg)}
 
 </div>
 <script>
+document.addEventListener('touchstart', function(){}, {passive:true});
 (function(){
   var stage = document.querySelector('.stage');
   if(!stage) return;
@@ -346,6 +358,48 @@ a:hover .arr{transform:rotate(45deg)}
   window.addEventListener('scroll', onScroll, {passive:true});
   window.addEventListener('resize', onScroll);
   update();
+})();
+(function(){
+  var targets = document.querySelectorAll('.rv,.pop');
+  if(!targets.length) return;
+  var reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduced || !('IntersectionObserver' in window)){
+    targets.forEach(function(el){ el.classList.add('in-view'); });
+    return;
+  }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){
+        entry.target.classList.add('in-view');
+        io.unobserve(entry.target);
+      }
+    });
+  }, {threshold:0.15, rootMargin:'0px 0px -10% 0px'});
+  targets.forEach(function(el){ io.observe(el); });
+})();
+(function(){
+  var nav = document.querySelector('.navin');
+  if(!nav) return;
+  var ticking = false;
+  function update(){
+    if(window.scrollY > 72) nav.classList.add('solid');
+    else nav.classList.remove('solid');
+    ticking = false;
+  }
+  function onScroll(){
+    if(!ticking){ requestAnimationFrame(update); ticking = true; }
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  update();
+})();
+(function(){
+  var video = document.getElementById('ad-video');
+  var btn = document.querySelector('.vid-play');
+  if(!video || !btn) return;
+  btn.addEventListener('click', function(){ video.play(); });
+  video.addEventListener('play', function(){ btn.classList.add('hidden'); });
+  video.addEventListener('pause', function(){ btn.classList.remove('hidden'); });
+  video.addEventListener('ended', function(){ btn.classList.remove('hidden'); });
 })();
 (function(){
   var track = document.querySelector('.three-track');
