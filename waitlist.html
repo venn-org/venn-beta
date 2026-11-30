@@ -26,7 +26,10 @@ a{color:#335CFF}a:hover{color:#3A2FD6}
 .btn{transition:transform .25s cubic-bezier(.22,1,.36,1),box-shadow .25s}
 .btn:hover{transform:translateY(-2px) scale(1.02)}
 .btn:active{transform:scale(.98)}
-.orb{position:absolute;border-radius:50%;filter:blur(60px);pointer-events:none}
+.wl-bg{position:absolute;inset:0;background-image:url(/assets/waitlist-hero.webp);background-size:cover;background-position:center 45%}
+.grain{position:absolute;inset:0;background-image:url(/assets/grain.png);background-size:256px;opacity:0.06;mix-blend-mode:overlay;pointer-events:none;animation:wl-grain .5s steps(4) infinite}
+@keyframes wl-grain{0%{background-position:0 0}25%{background-position:-60px 40px}50%{background-position:80px -30px}75%{background-position:-20px -70px}100%{background-position:0 0}}
+@media (prefers-reduced-motion: reduce){.grain{animation:none !important}}
 input::placeholder{color:#9AA0B2}
 input:focus{outline:none;border-color:#335CFF !important;box-shadow:0 0 0 4px rgba(51,92,255,0.12)}
 @media (max-width:640px){h1.big{font-size:40px !important}.form-row{flex-direction:column !important}.form-row input,.form-row button{width:100% !important}}
@@ -41,24 +44,25 @@ input:focus{outline:none;border-color:#335CFF !important;box-shadow:0 0 0 4px rg
 <a href="/" style="font-family:'DM Mono',monospace;font-size:12px;letter-spacing:0.08em;color:#5A6072;text-decoration:none">&larr; BACK TO HOME</a>
 </nav>
 
-<section style="position:relative;overflow:hidden;min-height:calc(100vh - 160px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:64px 24px;box-sizing:border-box">
-<div class="orb" aria-hidden="true" style="top:-160px;right:-120px;width:420px;height:420px;background:radial-gradient(circle at 35% 35%,#335CFF,#8A5BFF 60%,rgba(138,91,255,0) 72%);opacity:0.22"></div>
-<div class="orb" aria-hidden="true" style="bottom:-180px;left:-140px;width:460px;height:460px;background:radial-gradient(circle at 65% 65%,#8A5BFF,#3A2FD6 55%,rgba(58,47,214,0) 72%);opacity:0.18"></div>
+<section style="position:relative;overflow:hidden;min-height:calc(100vh - 160px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:64px 24px;box-sizing:border-box;margin:0 -12px">
+<div class="wl-bg" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+<div aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(180deg, rgba(20,22,27,0.25) 0%, rgba(20,22,27,0.18) 38%, rgba(20,22,27,0.22) 58%, rgba(20,22,27,0.6) 100%)"></div>
 
 <div style="position:relative;z-index:1;max-width:620px;width:100%;text-align:center;display:flex;flex-direction:column;align-items:center;gap:22px">
 
-<span style="font-family:'DM Mono',monospace;font-size:12px;letter-spacing:0.16em;color:#3A2FD6">&bull; COMING SOON TO MUMBAI &amp; NAVI MUMBAI</span>
+<span style="font-family:'DM Mono',monospace;font-size:12px;letter-spacing:0.16em;color:#A9B6FF;text-shadow:0 1px 4px rgba(20,22,27,0.5)">&bull; COMING SOON TO MUMBAI &amp; NAVI MUMBAI</span>
 
-<h1 class="big" style="margin:0;font-weight:600;font-size:56px;line-height:1.08;letter-spacing:-0.045em">Be the first to <span class="serif" style="color:#3A2FD6">live with someone who gets it.</span></h1>
+<h1 class="big" style="margin:0;font-weight:600;font-size:56px;line-height:1.08;letter-spacing:-0.045em;color:#FFFFFF;text-shadow:0 1px 2px rgba(20,22,27,0.55), 0 2px 6px rgba(20,22,27,0.4), 0 8px 32px rgba(20,22,27,0.4)">Be the first to <span class="serif" style="color:#C7D0FF;text-shadow:0 1px 2px rgba(20,22,27,0.6), 0 8px 32px rgba(20,22,27,0.4)">live with someone who gets it.</span></h1>
 
-<p style="margin:0;font-size:17px;line-height:1.6;color:#5A6072;max-width:460px">We're putting the finishing touches on Venn. Drop your email and we'll let you know the moment you can start matching.</p>
+<p style="margin:0;font-size:17px;line-height:1.6;color:#FFFFFF;text-shadow:0 1px 2px rgba(20,22,27,0.5), 0 1px 12px rgba(20,22,27,0.45);max-width:460px">We're putting the finishing touches on Venn. Drop your email and we'll let you know the moment you can start matching.</p>
 
 <div id="waitlist-form-wrap" style="width:100%;max-width:440px;margin-top:8px">
 <form id="waitlist-form" class="form-row" style="display:flex;gap:10px;width:100%">
 <input id="waitlist-email" type="email" required placeholder="you@email.com" autocomplete="email" style="flex:1;min-height:52px;padding:0 20px;border-radius:50px;border:1.5px solid #E6E8EE;background:#FFFFFF;font-size:15px;color:#14161B;box-sizing:border-box;font-family:'Inter',system-ui,sans-serif">
 <button type="submit" id="waitlist-submit" class="btn" style="display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 28px;border-radius:50px;background:#14161B;color:#FFFFFF;border:none;cursor:pointer;font-weight:600;font-size:15px;white-space:nowrap">Join waitlist</button>
 </form>
-<p id="waitlist-msg" role="status" style="margin:14px 0 0;font-size:14px;min-height:20px"></p>
+<p id="waitlist-msg" role="status" style="display:inline-block;margin:14px auto 0;font-size:13px;min-height:20px;padding:0;background:transparent"></p>
 </div>
 
 </div>
@@ -81,7 +85,15 @@ input:focus{outline:none;border-color:#335CFF !important;box-shadow:0 0 0 4px rg
 
   function showMessage(text, color){
     msg.textContent = text;
-    msg.style.color = color;
+    if(text){
+      msg.style.color = '#FFFFFF';
+      msg.style.background = color;
+      msg.style.padding = '6px 16px';
+      msg.style.borderRadius = '50px';
+    } else {
+      msg.style.background = 'transparent';
+      msg.style.padding = '0';
+    }
   }
 
   form.addEventListener('submit', function(e){
@@ -104,21 +116,21 @@ input:focus{outline:none;border-color:#335CFF !important;box-shadow:0 0 0 4px rg
       body: JSON.stringify({ email: email })
     }).then(function(res){
       if(res.ok){
-        wrap.innerHTML = '<div style="display:flex;flex-direction:column;align-items:center;gap:10px;padding:20px 0"><span style="width:48px;height:48px;border-radius:50%;background:#22C55E;display:flex;align-items:center;justify-content:center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><strong style="font-size:17px">You\'re on the list.</strong><span style="font-size:14px;color:#5A6072">We\'ll email you the moment Venn launches.</span></div>';
+        wrap.innerHTML = '<div style="display:flex;flex-direction:column;align-items:center;gap:10px;padding:20px 28px;background:rgba(20,22,27,0.45);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-radius:24px;border:1px solid rgba(255,255,255,0.25)"><span style="width:48px;height:48px;border-radius:50%;background:#22C55E;display:flex;align-items:center;justify-content:center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><strong style="font-size:17px;color:#FFFFFF">You\'re on the list.</strong><span style="font-size:14px;color:#E6E8EE">We\'ll email you the moment Venn launches.</span></div>';
         return;
       }
       return res.json().then(function(data){
         var m = (data && data.message) || '';
         if(res.status === 409 || /duplicate|unique/i.test(m)){
-          showMessage('Looks like you\'re already on the list.', '#3A2FD6');
+          showMessage('Looks like you\'re already on the list.', 'rgba(58,47,214,0.92)');
         } else {
-          showMessage('Something went wrong. Please try again.', '#DC2626');
+          showMessage('Something went wrong. Please try again.', 'rgba(220,38,38,0.92)');
         }
         submitBtn.disabled = false;
         submitBtn.textContent = 'Join waitlist';
       });
     }).catch(function(){
-      showMessage('Something went wrong. Please check your connection and try again.', '#DC2626');
+      showMessage('Something went wrong. Please check your connection and try again.', 'rgba(220,38,38,0.92)');
       submitBtn.disabled = false;
       submitBtn.textContent = 'Join waitlist';
     });
