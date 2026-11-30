@@ -87,7 +87,7 @@ h1.big{font-size:46px !important}
 .in{animation:v-up .8s cubic-bezier(.22,1,.36,1) both}
 .d1{animation-delay:.1s}.d2{animation-delay:.2s}.d3{animation-delay:.35s}.d4{animation-delay:.5s}
 .navin{animation:v-down .7s cubic-bezier(.22,1,.36,1) both}
-.bob{--p:clamp(0, calc((var(--mmp,1) - var(--t0,0)) / 0.3), 1);opacity:var(--p);translate:calc(var(--ex,0px) * (1 - var(--p))) calc(var(--ey,0px) * (1 - var(--p)));scale:calc(0.2 + 0.8 * var(--p))}
+.bob{--p:clamp(0, calc((var(--mmp,1) - var(--t0,0)) / 0.3), 1);opacity:var(--p);translate:calc(var(--ex,0px) * (1 - var(--p))) calc(var(--ey,0px) * (1 - var(--p)));scale:calc(0.2 + 0.8 * var(--p));background:rgba(255,255,255,0.45);backdrop-filter:blur(16px) saturate(180%);-webkit-backdrop-filter:blur(16px) saturate(180%);border:1px solid rgba(255,255,255,0.6);box-shadow:0 4px 24px rgba(20,22,27,0.12)}
 @keyframes v-orb{0%,100%{translate:0 0;scale:1}50%{translate:-20px 24px;scale:1.08}}
 .orb{animation:v-orb 12s ease-in-out infinite}.o2{animation-delay:-6s}
 .lift,.btn,.vid{transition:transform .25s cubic-bezier(.22,1,.36,1),translate .25s cubic-bezier(.22,1,.36,1),box-shadow .25s}
@@ -208,39 +208,39 @@ html.intro-lock{overflow:hidden}
 <h2 class="h2 rv" style="margin: 0; font-weight: 600; font-size: 48px; letter-spacing: -0.04em; line-height: 1.08">Ten quick questions. <span style="color: #9AA0B2">Zero swipes.</span></h2>
 </div>
 <div class="stage" style="position: relative; z-index: 2; height: 840px; margin-top: 0; display: flex; justify-content: center; align-items: flex-start; perspective: 1400px">
-<div class="bob b1 side far" style="--ex: 476px; --ey: 213px; --t0: 0.05; position: absolute; left: calc(50% - 560px); top: 150px; width: 170px; transform: perspective(900px) rotateY(28deg); background: #FFFFFF; border-radius: 18px; padding: 16px; box-shadow: 0 4px 24px rgba(20,22,27,0.12)">
+<div class="bob b1 side far" style="--ex: 476px; --ey: 213px; --t0: 0.05; position: absolute; left: calc(50% - 560px); top: 150px; width: 170px; transform: perspective(900px) rotateY(28deg); border-radius: 18px; padding: 16px; box-shadow: 0 4px 24px rgba(20,22,27,0.12)">
 <div style="font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.08em; color: #3A2FD6">BUDGET</div>
 <div style="font-weight: 600; font-size: 20px; letter-spacing: -0.02em; margin-top: 6px">₹12k–15k</div>
 <div style="height: 6px; border-radius: 50px; background: #E6E8EE; margin-top: 12px"><div style="width: 62%; height: 6px; border-radius: 50px; background: #335CFF"></div></div>
 </div>
-<div class="bob b2 side" style="--ex: 323px; --ey: 281px; --t0: 0.0; position: absolute; left: calc(50% - 380px); top: 70px; width: 200px; transform: perspective(900px) rotateY(18deg); background: #FFFFFF; border-radius: 18px; padding: 16px; box-shadow: 0 4px 24px rgba(20,22,27,0.12); display: flex; flex-direction: column; gap: 8px">
+<div class="bob b2 side" style="--ex: 323px; --ey: 281px; --t0: 0.0; position: absolute; left: calc(50% - 380px); top: 70px; width: 200px; transform: perspective(900px) rotateY(18deg); border-radius: 18px; padding: 16px; box-shadow: 0 4px 24px rgba(20,22,27,0.12); display: flex; flex-direction: column; gap: 8px">
 <div style="font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.08em; color: #3A2FD6">YOU BOTH SAID</div>
 <span style="background: #EEF1FF; color: #335CFF; border-radius: 50px; padding: 6px 12px; font-size: 13px; font-weight: 600; align-self: flex-start">Asleep by midnight</span>
 <span style="background: #EEF1FF; color: #335CFF; border-radius: 50px; padding: 6px 12px; font-size: 13px; font-weight: 600; align-self: flex-start">Dishes same day</span>
 <span style="background: #EEF1FF; color: #335CFF; border-radius: 50px; padding: 6px 12px; font-size: 13px; font-weight: 600; align-self: flex-start">No smoking inside</span>
 </div>
 
-<div class="bob b5 side" style="--ex: 340px; --ey: 60px; --t0: 0.25; position: absolute; background: #FFFFFF; border-radius: 18px; padding: 14px 16px; box-shadow: 0 4px 24px rgba(20,22,27,0.12); left: calc(50% - 400px); top: 330px; width: 210px; transform: perspective(900px) rotateY(16deg); display: flex; gap: 10px; align-items: center">
+<div class="bob b5 side" style="--ex: 340px; --ey: 60px; --t0: 0.25; position: absolute; border-radius: 18px; padding: 14px 16px; box-shadow: 0 4px 24px rgba(20,22,27,0.12); left: calc(50% - 400px); top: 330px; width: 210px; transform: perspective(900px) rotateY(16deg); display: flex; gap: 10px; align-items: center">
 <span style="width: 36px; height: 36px; border-radius: 50%; background: #EEF1FF; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#335CFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></span>
 <div><div style="font-weight: 600; font-size: 14px">New match nearby</div><div style="font-size: 12px; color: #5A6072">Kabir · 87% overlap</div></div>
 </div>
-<div class="bob b6 side far" style="--ex: 510px; --ey: 0px; --t0: 0.3; position: absolute; background: #FFFFFF; border-radius: 18px; padding: 14px 16px; box-shadow: 0 4px 24px rgba(20,22,27,0.12); left: calc(50% - 600px); top: 400px; width: 170px; transform: perspective(900px) rotateY(26deg)">
+<div class="bob b6 side far" style="--ex: 510px; --ey: 0px; --t0: 0.3; position: absolute; border-radius: 18px; padding: 14px 16px; box-shadow: 0 4px 24px rgba(20,22,27,0.12); left: calc(50% - 600px); top: 400px; width: 170px; transform: perspective(900px) rotateY(26deg)">
 <div style="font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.08em; color: #3A2FD6">CLEANLINESS</div>
 <div style="display: flex; justify-content: space-between; font-size: 11px; color: #5A6072; margin-top: 10px"><span>Chill</span><span style="color: #335CFF; font-weight: 600">Tidy</span><span>Spotless</span></div>
 <div style="position: relative; height: 6px; border-radius: 50px; background: #E6E8EE; margin-top: 8px"><div style="width: 58%; height: 6px; border-radius: 50px; background: #335CFF"></div><span style="position: absolute; left: 58%; top: -5px; width: 16px; height: 16px; margin-left: -8px; border-radius: 50%; background: #FFFFFF; border: 2px solid #335CFF; box-sizing: border-box"></span></div>
 </div>
-<div class="bob b7 side" style="--ex: -349px; --ey: 85px; --t0: 0.2; position: absolute; background: #FFFFFF; border-radius: 18px; padding: 14px 16px; box-shadow: 0 4px 24px rgba(20,22,27,0.12); right: calc(50% - 410px); top: 300px; width: 220px; transform: perspective(900px) rotateY(-16deg); display: flex; flex-direction: column; gap: 8px">
+<div class="bob b7 side" style="--ex: -349px; --ey: 85px; --t0: 0.2; position: absolute; border-radius: 18px; padding: 14px 16px; box-shadow: 0 4px 24px rgba(20,22,27,0.12); right: calc(50% - 410px); top: 300px; width: 220px; transform: perspective(900px) rotateY(-16deg); display: flex; flex-direction: column; gap: 8px">
 <div style="font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.08em; color: #3A2FD6">MESSAGE</div>
 <div style="display: flex; gap: 8px; align-items: flex-end"><span style="width: 26px; height: 26px; border-radius: 50%; background: #8A5BFF; flex-shrink: 0"></span><span style="background: #F2F3F7; border-radius: 14px 14px 14px 4px; padding: 8px 12px; font-size: 13px; line-height: 1.4">Hey! Also a dishes-same-day person 👋</span></div>
 </div>
-<div class="bob b8 side far" style="--ex: -510px; --ey: -17px; --t0: 0.35; position: absolute; background: #FFFFFF; border-radius: 18px; padding: 14px 16px; box-shadow: 0 4px 24px rgba(20,22,27,0.12); right: calc(50% - 600px); top: 420px; width: 170px; transform: perspective(900px) rotateY(-26deg); display: flex; flex-direction: column; gap: 8px">
+<div class="bob b8 side far" style="--ex: -510px; --ey: -17px; --t0: 0.35; position: absolute; border-radius: 18px; padding: 14px 16px; box-shadow: 0 4px 24px rgba(20,22,27,0.12); right: calc(50% - 600px); top: 420px; width: 170px; transform: perspective(900px) rotateY(-26deg); display: flex; flex-direction: column; gap: 8px">
 <div style="font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.08em; color: #3A2FD6">AREAS</div>
 <div style="display: flex; flex-wrap: wrap; gap: 6px"><span style="background: #335CFF; color: #FFFFFF; border-radius: 50px; padding: 5px 10px; font-size: 12px; font-weight: 600">Kharghar</span><span style="background: #335CFF; color: #FFFFFF; border-radius: 50px; padding: 5px 10px; font-size: 12px; font-weight: 600">Vashi</span><span style="background: #F2F3F7; border-radius: 50px; padding: 5px 10px; font-size: 12px">Nerul</span></div>
 </div>
-<div class="bob b9 side" style="--ex: 255px; --ey: -102px; --t0: 0.5; position: absolute; background: #FFFFFF; border-radius: 18px; padding: 14px 16px; box-shadow: 0 4px 24px rgba(20,22,27,0.12); left: calc(50% - 300px); top: 520px; transform: perspective(900px) rotateY(10deg); display: flex; gap: 8px; align-items: center; padding: 10px 14px; border-radius: 50px">
+<div class="bob b9 side" style="--ex: 255px; --ey: -102px; --t0: 0.5; position: absolute; border-radius: 18px; padding: 14px 16px; box-shadow: 0 4px 24px rgba(20,22,27,0.12); left: calc(50% - 300px); top: 520px; transform: perspective(900px) rotateY(10deg); display: flex; gap: 8px; align-items: center; padding: 10px 14px; border-radius: 50px">
 <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span style="font-size: 13px; font-weight: 600">Verified profile</span>
 </div>
-<div class="bob b10 side" style="--ex: -264px; --ey: -119px; --t0: 0.5; position: absolute; background: #FFFFFF; border-radius: 18px; padding: 14px 16px; box-shadow: 0 4px 24px rgba(20,22,27,0.12); right: calc(50% - 310px); top: 540px; transform: perspective(900px) rotateY(-10deg); display: flex; gap: 8px; align-items: center; padding: 10px 14px; border-radius: 50px">
+<div class="bob b10 side" style="--ex: -264px; --ey: -119px; --t0: 0.5; position: absolute; border-radius: 18px; padding: 14px 16px; box-shadow: 0 4px 24px rgba(20,22,27,0.12); right: calc(50% - 310px); top: 540px; transform: perspective(900px) rotateY(-10deg); display: flex; gap: 8px; align-items: center; padding: 10px 14px; border-radius: 50px">
 <span style="font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.08em; color: #3A2FD6">MOVE-IN</span><span style="font-size: 13px; font-weight: 600">January</span>
 </div>
 
@@ -251,7 +251,7 @@ html.intro-lock{overflow:hidden}
 </div>
 </div>
 
-<div class="bob b3 side" style="--ex: -332px; --ey: 289px; --t0: 0.0; position: absolute; right: calc(50% - 390px); top: 60px; width: 210px; transform: perspective(900px) rotateY(-18deg); background: #FFFFFF; border-radius: 18px; padding: 16px; box-shadow: 0 4px 24px rgba(20,22,27,0.12); display: flex; flex-direction: column; gap: 10px">
+<div class="bob b3 side" style="--ex: -332px; --ey: 289px; --t0: 0.0; position: absolute; right: calc(50% - 390px); top: 60px; width: 210px; transform: perspective(900px) rotateY(-18deg); border-radius: 18px; padding: 16px; box-shadow: 0 4px 24px rgba(20,22,27,0.12); display: flex; flex-direction: column; gap: 10px">
 <div style="font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.08em; color: #3A2FD6">TOP MATCH</div>
 <div style="display: flex; gap: 10px; align-items: center"><div style="width: 38px; height: 38px; border-radius: 50%; background: #8A5BFF"></div><div><div style="font-weight: 700; font-size: 15px">Ananya, 24</div><div style="font-size: 12px; color: #5A6072">UX designer · Vashi</div></div></div>
 <span style="background: linear-gradient(90deg, #335CFF, #8A5BFF); color: #FFFFFF; font-family: 'DM Mono', monospace; font-size: 11px; padding: 6px 10px; border-radius: 50px; align-self: flex-start">92% OVERLAP</span>
