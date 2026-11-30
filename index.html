@@ -97,7 +97,9 @@ h1.big{font-size:46px !important}
 .three>.rv:nth-child(1){rotate:-1.5deg;translate:0 12px}
 .three>.rv:nth-child(2){rotate:0deg;translate:0 -10px;box-shadow:0 24px 48px rgba(20,22,27,0.16)}
 .three>.rv:nth-child(3){rotate:1.5deg;translate:0 16px}
-.three>.rv.lift{transition:transform .25s cubic-bezier(.22,1,.36,1),translate .3s cubic-bezier(.22,1,.36,1),rotate .3s cubic-bezier(.22,1,.36,1),box-shadow .25s}
+.three>.rv{scale:0.86}
+.three>.rv.in-view{scale:1}
+.three>.rv.lift{transition:transform .25s cubic-bezier(.22,1,.36,1),translate .3s cubic-bezier(.22,1,.36,1),rotate .3s cubic-bezier(.22,1,.36,1),box-shadow .25s,opacity .55s cubic-bezier(.34,1.56,.64,1),scale .55s cubic-bezier(.34,1.56,.64,1)}
 }
 .btn:hover{transform:translateY(-2px) scale(1.02)}
 .btn:active{transform:scale(.98)}
