@@ -108,7 +108,9 @@ h1.big{font-size:46px !important}
 .rv.in-view{opacity:1;transform:none}
 .pop{opacity:0;transform:scale(.6);transition:opacity .5s cubic-bezier(.34,1.56,.64,1),transform .5s cubic-bezier(.34,1.56,.64,1)}
 .pop.in-view{opacity:1;transform:scale(1)}
-@media (prefers-reduced-motion: reduce){.orb,.in,.navin{animation:none !important}.rv,.pop{transition:none !important;opacity:1 !important;transform:none !important}.lift:hover{translate:none}.lift:active{transform:none}.btn:hover{transform:none}}
+.vpop{opacity:0;scale:0.9;transition:opacity .6s cubic-bezier(.34,1.56,.64,1),scale .6s cubic-bezier(.34,1.56,.64,1)}
+.vpop.in-view{opacity:1;scale:1}
+@media (prefers-reduced-motion: reduce){.orb,.in,.navin{animation:none !important}.rv,.pop,.vpop{transition:none !important;opacity:1 !important;transform:none !important;scale:1 !important}.lift:hover{translate:none}.lift:active{transform:none}.btn:hover{transform:none}}
 .herobg{position:absolute;inset:0;background-image:url(/assets/hero.webp);background-size:cover;background-position:center 60%}
 .grain{position:absolute;inset:0;background-image:url(/assets/grain.png);background-size:256px;opacity:0.05;mix-blend-mode:overlay;pointer-events:none}
 @supports (animation-timeline: scroll()){.herobg{animation:v-par linear both;animation-timeline:scroll(root);animation-range:0 900px}}
@@ -341,7 +343,7 @@ html.intro-lock{overflow:hidden}
 <h2 class="h2 rv" style="margin: 0; font-weight: 600; font-size: 44px; letter-spacing: -0.04em; line-height: 1.1; color: #FFFFFF; text-align: left">Flat-hunting is mostly guessing.</h2>
 <p style="margin: 0; font-size: 16px; line-height: 1.6; color: #9AA0B2; max-width: 360px">We made an ad about it. It's short, and it's a little too real.</p>
 </div>
-<div class="vid-wrap rv" style="position: relative; width: 100%">
+<div class="vid-wrap vpop" style="position: relative; width: 100%">
 <video id="ad-video" src="/assets/venn-30s.mp4" poster="/assets/ad-poster.jpg" playsinline preload="metadata" style="position: relative; z-index: 1; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 20px; overflow: hidden; padding: 0; background: #1E212B; box-shadow: 0 16px 48px rgba(0,0,0,0.4); display: block"></video>
 <button class="vid-play" aria-label="Play video" type="button"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="#FFFFFF"><path d="M8 5v14l11-7z"/></svg></button>
 <span class="vid-dur" aria-hidden="true" style="position: absolute; right: 16px; bottom: 16px; z-index: 2; font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.05em; color: #FFFFFF; background: rgba(0,0,0,0.65); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); padding: 5px 11px; border-radius: 50px; pointer-events: none; transition: opacity .2s">0:30</span>
@@ -425,7 +427,7 @@ document.addEventListener('touchstart', function(){}, {passive:true});
   update();
 })();
 (function(){
-  var targets = document.querySelectorAll('.rv,.pop');
+  var targets = document.querySelectorAll('.rv,.pop,.vpop');
   if(!targets.length) return;
   var reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   if(reduced || !('IntersectionObserver' in window)){
