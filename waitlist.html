@@ -14,7 +14,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@500;600;700&family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@1&display=swap">
 <style>
-body{margin:0;background:#FCFCFD;font-family:'Inter',system-ui,sans-serif;color:#14161B}
+body{margin:0;background:#14161B;font-family:'Inter',system-ui,sans-serif;color:#14161B}
+.navin{position:fixed;top:20px;left:50%;transform:translateX(-50%);width:calc(100% - 40px);max-width:1000px;z-index:50;background:linear-gradient(135deg, rgba(255,255,255,0.28), rgba(255,255,255,0.08));backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);border:1px solid rgba(255,255,255,0.45);border-radius:50px;padding:8px 8px 8px 24px;box-sizing:border-box;display:flex;justify-content:space-between;align-items:center;box-shadow:inset 0 1px 0 rgba(255,255,255,0.6), 0 8px 32px rgba(20,22,27,0.12)}
 h1,h2,.disp{font-family:"Inter Tight",Inter,sans-serif}
 .serif{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;letter-spacing:-0.02em}
 a{color:#335CFF}a:hover{color:#3A2FD6}
@@ -37,17 +38,15 @@ input:focus{outline:none;border-color:#335CFF !important;box-shadow:0 0 0 4px rg
 </head>
 <body>
 
-<div style="width:100%;padding:12px;box-sizing:border-box">
-
-<nav style="display:flex;align-items:center;justify-content:space-between;padding:16px 24px;max-width:1160px;margin:0 auto">
-<a href="/" style="display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:24px;letter-spacing:-0.04em;color:#14161B;text-decoration:none"><span class="vmark" aria-hidden="true" style="width:34px;height:22px"><span class="l" style="width:22px;height:22px"></span><span class="r" style="width:22px;height:22px"></span></span>venn</a>
-<a href="/" style="font-family:'DM Mono',monospace;font-size:12px;letter-spacing:0.08em;color:#5A6072;text-decoration:none">&larr; BACK TO HOME</a>
-</nav>
-
-<section style="position:relative;overflow:hidden;min-height:calc(100vh - 160px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:64px 24px;box-sizing:border-box;margin:0 -12px">
+<section style="position:relative;overflow:hidden;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:64px 24px;box-sizing:border-box">
 <div class="wl-bg" aria-hidden="true"></div>
 <div class="grain" aria-hidden="true"></div>
-<div aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(180deg, rgba(20,22,27,0.25) 0%, rgba(20,22,27,0.18) 38%, rgba(20,22,27,0.22) 58%, rgba(20,22,27,0.6) 100%)"></div>
+<div aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(180deg, rgba(20,22,27,0.3) 0%, rgba(20,22,27,0.18) 30%, rgba(20,22,27,0.22) 58%, rgba(20,22,27,0.65) 100%)"></div>
+
+<nav class="navin" aria-label="Main">
+<a href="/" style="display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:24px;letter-spacing:-0.04em;color:#14161B;text-decoration:none"><span class="vmark" aria-hidden="true" style="width:34px;height:22px"><span class="l" style="width:22px;height:22px"></span><span class="r" style="width:22px;height:22px"></span></span>venn</a>
+<a href="/" class="btn" style="display:inline-flex;align-items:center;min-height:44px;padding:0 22px;border-radius:50px;background:rgba(255,255,255,0.75);color:#14161B;text-decoration:none;font-family:'DM Mono',monospace;font-size:12px;letter-spacing:0.08em;box-sizing:border-box">&larr; BACK TO HOME</a>
+</nav>
 
 <div style="position:relative;z-index:1;max-width:620px;width:100%;text-align:center;display:flex;flex-direction:column;align-items:center;gap:22px">
 
@@ -66,11 +65,10 @@ input:focus{outline:none;border-color:#335CFF !important;box-shadow:0 0 0 4px rg
 </div>
 
 </div>
+
+<footer style="position:relative;z-index:1;margin-top:40px;text-align:center;font-size:13px;color:rgba(255,255,255,0.85);text-shadow:0 1px 4px rgba(20,22,27,0.5)">&copy; 2026 Venn &middot; <a href="/privacy.html" style="color:rgba(255,255,255,0.85);text-decoration:underline">Privacy</a> &middot; <a href="/terms.html" style="color:rgba(255,255,255,0.85);text-decoration:underline">Terms</a></footer>
+
 </section>
-
-<footer style="max-width:1160px;margin:0 auto;padding:24px;text-align:center;font-size:13px;color:#5A6072">&copy; 2026 Venn &middot; <a href="/privacy.html" style="color:#5A6072;text-decoration:underline">Privacy</a> &middot; <a href="/terms.html" style="color:#5A6072;text-decoration:underline">Terms</a></footer>
-
-</div>
 
 <script>
 (function(){
