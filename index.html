@@ -51,11 +51,13 @@ a{color:#335CFF}a:hover{color:#3A2FD6}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .ovl{display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:20px;align-items:center}
 .foot{display:grid;grid-template-columns:2fr 1fr 1fr;gap:32px}
+.adgrid{display:grid;grid-template-columns:minmax(260px,400px) 1fr;gap:56px;align-items:center}
 .side{display:block}
 @media (max-width:1100px){.side.far{display:none !important}}
 @media (max-width:860px){
 .navlinks{display:none}
-.bento,.three,.two,.ovl,.foot{grid-template-columns:1fr !important}
+.bento,.three,.two,.ovl,.foot,.adgrid{grid-template-columns:1fr !important}
+.adgrid{gap:32px !important}
 .bento .tall{grid-row:auto}
 .side{display:none !important}
 h1.big{font-size:46px !important}
@@ -119,9 +121,9 @@ h1.big{font-size:46px !important}
 @keyframes h-grain{0%{background-position:0 0}25%{background-position:-60px 40px}50%{background-position:80px -30px}75%{background-position:-20px -70px}100%{background-position:0 0}}
 .navin.solid{background:rgba(255,255,255,0.92);border-color:rgba(230,232,238,0.9);box-shadow:inset 0 1px 0 rgba(255,255,255,0.8),0 8px 24px rgba(20,22,27,0.10);top:12px}
 @keyframes vid-ping{0%{box-shadow:0 0 0 0 rgba(255,255,255,0.35)}100%{box-shadow:0 0 0 20px rgba(255,255,255,0)}}
-.vid-play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:84px;height:84px;border-radius:50%;background:rgba(20,22,27,0.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;border:2px solid rgba(255,255,255,0.45);cursor:pointer;padding:0;animation:vid-ping 2.2s ease-out infinite;transition:transform .25s cubic-bezier(.22,1,.36,1),background .25s}
+.vid-play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:2;width:84px;height:84px;border-radius:50%;background:linear-gradient(135deg,#335CFF,#8A5BFF);display:flex;align-items:center;justify-content:center;border:none;cursor:pointer;padding:0;animation:vid-ping 2.2s ease-out infinite;transition:transform .25s cubic-bezier(.22,1,.36,1),background .25s}
 .vid-play svg{margin-left:4px}
-.vid-wrap:hover .vid-play{transform:translate(-50%,-50%) scale(1.08);background:rgba(51,92,255,0.85)}
+.vid-wrap:hover .vid-play{transform:translate(-50%,-50%) scale(1.08)}
 .vid-play.hidden{opacity:0;pointer-events:none;animation:none}
 @media (prefers-reduced-motion: reduce){.vid-play{animation:none}}
 @keyframes h-out{to{opacity:0;transform:translateY(-80px) scale(0.96);filter:blur(6px)}}
@@ -333,14 +335,18 @@ html.intro-lock{overflow:hidden}
 </div>
 </section>
 
-<section id="ad" class="wrap" style="padding-bottom: 88px; display: flex; flex-direction: column; align-items: center; gap: 28px">
-<div style="text-align: center; display: flex; flex-direction: column; gap: 12px; align-items: center">
-<span style="font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: 0.16em; color: #3A2FD6">• SEE IT IN 30 SECONDS</span>
-<h2 class="h2 rv" style="margin: 0; font-weight: 600; font-size: 48px; letter-spacing: -0.04em; line-height: 1.08">Flat-hunting is mostly guessing.</h2>
+<section id="ad" class="sec" style="background: #14161B; padding: 96px 0; position: relative; margin: 0 -12px">
+<div class="wrap adgrid">
+<div style="display: flex; flex-direction: column; gap: 16px; align-items: flex-start">
+<span style="font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: 0.16em; color: #A9B6FF">• SEE IT IN 30 SECONDS</span>
+<h2 class="h2 rv" style="margin: 0; font-weight: 600; font-size: 44px; letter-spacing: -0.04em; line-height: 1.1; color: #FFFFFF; text-align: left">Flat-hunting is mostly guessing.</h2>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #9AA0B2; max-width: 360px">We made an ad about it. It's short, and it's a little too real.</p>
 </div>
-<div class="vid-wrap rv" style="position: relative; width: 100%; max-width: 1040px">
-<video id="ad-video" src="/assets/venn-30s.mp4" poster="/assets/ad-poster.jpg" controls playsinline preload="metadata" style="position: relative; z-index: 1; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 28px; overflow: hidden; padding: 0; background: #E6E8EE; box-shadow: 0 4px 24px rgba(20,22,27,0.12); display: block"></video>
+<div class="vid-wrap rv" style="position: relative; width: 100%">
+<video id="ad-video" src="/assets/venn-30s.mp4" poster="/assets/ad-poster.jpg" playsinline preload="metadata" style="position: relative; z-index: 1; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 20px; overflow: hidden; padding: 0; background: #1E212B; box-shadow: 0 16px 48px rgba(0,0,0,0.4); display: block"></video>
 <button class="vid-play" aria-label="Play video" type="button"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="#FFFFFF"><path d="M8 5v14l11-7z"/></svg></button>
+<span class="vid-dur" aria-hidden="true" style="position: absolute; right: 16px; bottom: 16px; z-index: 2; font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.05em; color: #FFFFFF; background: rgba(0,0,0,0.65); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); padding: 5px 11px; border-radius: 50px; pointer-events: none; transition: opacity .2s">0:30</span>
+</div>
 </div>
 </section>
 
@@ -455,11 +461,12 @@ document.addEventListener('touchstart', function(){}, {passive:true});
 (function(){
   var video = document.getElementById('ad-video');
   var btn = document.querySelector('.vid-play');
+  var dur = document.querySelector('.vid-dur');
   if(!video || !btn) return;
   btn.addEventListener('click', function(){ video.play(); });
-  video.addEventListener('play', function(){ btn.classList.add('hidden'); });
-  video.addEventListener('pause', function(){ btn.classList.remove('hidden'); });
-  video.addEventListener('ended', function(){ btn.classList.remove('hidden'); });
+  video.addEventListener('play', function(){ btn.classList.add('hidden'); video.controls = true; if(dur) dur.style.opacity = '0'; });
+  video.addEventListener('pause', function(){ btn.classList.remove('hidden'); video.controls = false; if(dur) dur.style.opacity = '1'; });
+  video.addEventListener('ended', function(){ btn.classList.remove('hidden'); video.controls = false; if(dur) dur.style.opacity = '1'; });
 })();
 (function(){
   if(!window.matchMedia || !matchMedia('(hover:hover) and (pointer:fine)').matches) return;
