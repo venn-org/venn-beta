@@ -15,7 +15,14 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@500;600;700&family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@1&display=swap">
 <style>
 body{margin:0;background:#14161B;font-family:'Inter',system-ui,sans-serif;color:#14161B}
-.navin{position:fixed;top:20px;left:50%;transform:translateX(-50%);width:calc(100% - 40px);max-width:1000px;z-index:50;background:linear-gradient(135deg, rgba(255,255,255,0.28), rgba(255,255,255,0.08));backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);border:1px solid rgba(255,255,255,0.45);border-radius:50px;padding:8px 8px 8px 24px;box-sizing:border-box;display:flex;justify-content:space-between;align-items:center;box-shadow:inset 0 1px 0 rgba(255,255,255,0.6), 0 8px 32px rgba(20,22,27,0.12)}
+.navin{position:fixed;top:20px;left:50%;transform:translateX(-50%);width:calc(100% - 40px);max-width:1000px;z-index:50;background:linear-gradient(135deg, rgba(255,255,255,0.28), rgba(255,255,255,0.08));backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);border:1px solid rgba(255,255,255,0.45);border-radius:50px;padding:8px 8px 8px 24px;box-sizing:border-box;display:flex;justify-content:space-between;align-items:center;box-shadow:inset 0 1px 0 rgba(255,255,255,0.6), 0 8px 32px rgba(20,22,27,0.12);animation:wl-down .7s cubic-bezier(.22,1,.36,1) both}
+@keyframes wl-up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes wl-down{from{opacity:0;transform:translate(-50%,-16px)}to{opacity:1;transform:translateX(-50%)}}
+.in{animation:wl-up .8s cubic-bezier(.22,1,.36,1) both}
+.d1{animation-delay:.1s}.d2{animation-delay:.25s}.d3{animation-delay:.4s}.d4{animation-delay:.55s}
+@keyframes wl-kb{from{scale:1.12}to{scale:1}}
+.wl-bg{animation:wl-kb 2.6s cubic-bezier(.22,1,.36,1) both}
+@media (prefers-reduced-motion: reduce){.navin,.in,.wl-bg{animation:none !important;opacity:1 !important;transform:none !important}}
 h1,h2,.disp{font-family:"Inter Tight",Inter,sans-serif}
 .serif{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;letter-spacing:-0.02em}
 a{color:#335CFF}a:hover{color:#3A2FD6}
@@ -50,13 +57,13 @@ input:focus{outline:none;border-color:#335CFF !important;box-shadow:0 0 0 4px rg
 
 <div style="position:relative;z-index:1;max-width:620px;width:100%;text-align:center;display:flex;flex-direction:column;align-items:center;gap:22px">
 
-<span style="font-family:'DM Mono',monospace;font-size:12px;letter-spacing:0.16em;color:#A9B6FF;text-shadow:0 1px 4px rgba(20,22,27,0.5)">&bull; COMING SOON TO MUMBAI &amp; NAVI MUMBAI</span>
+<span class="in d1" style="font-family:'DM Mono',monospace;font-size:12px;letter-spacing:0.16em;color:#A9B6FF;text-shadow:0 1px 4px rgba(20,22,27,0.5)">&bull; COMING SOON TO MUMBAI &amp; NAVI MUMBAI</span>
 
-<h1 class="big" style="margin:0;font-weight:600;font-size:56px;line-height:1.08;letter-spacing:-0.045em;color:#FFFFFF;text-shadow:0 1px 2px rgba(20,22,27,0.55), 0 2px 6px rgba(20,22,27,0.4), 0 8px 32px rgba(20,22,27,0.4)">Be the first to <span class="serif" style="color:#0030ed;text-shadow:0 1px 2px rgba(20,22,27,0.6), 0 8px 32px rgba(20,22,27,0.4)">live with someone who gets it.</span></h1>
+<h1 class="big in d2" style="margin:0;font-weight:600;font-size:56px;line-height:1.08;letter-spacing:-0.045em;color:#FFFFFF;text-shadow:0 1px 2px rgba(20,22,27,0.55), 0 2px 6px rgba(20,22,27,0.4), 0 8px 32px rgba(20,22,27,0.4)">Be the first to <span class="serif" style="color:#0030ed;text-shadow:0 1px 2px rgba(20,22,27,0.6), 0 8px 32px rgba(20,22,27,0.4)">live with someone who gets it.</span></h1>
 
-<p style="margin:0;font-size:17px;line-height:1.6;color:#FFFFFF;text-shadow:0 1px 2px rgba(20,22,27,0.5), 0 1px 12px rgba(20,22,27,0.45);max-width:460px">We're putting the finishing touches on Venn. Drop your email and we'll let you know the moment you can start matching.</p>
+<p class="in d3" style="margin:0;font-size:17px;line-height:1.6;color:#FFFFFF;text-shadow:0 1px 2px rgba(20,22,27,0.5), 0 1px 12px rgba(20,22,27,0.45);max-width:460px">We're putting the finishing touches on Venn. Drop your email and we'll let you know the moment you can start matching.</p>
 
-<div id="waitlist-form-wrap" style="width:100%;max-width:440px;margin-top:8px">
+<div id="waitlist-form-wrap" class="in d4" style="width:100%;max-width:440px;margin-top:8px">
 <form id="waitlist-form" class="form-row" style="display:flex;gap:10px;width:100%">
 <input id="waitlist-email" type="email" required placeholder="you@email.com" autocomplete="email" style="flex:1;min-height:52px;padding:0 20px;border-radius:50px;border:1.5px solid #E6E8EE;background:#FFFFFF;font-size:15px;color:#14161B;box-sizing:border-box;font-family:'Inter',system-ui,sans-serif">
 <button type="submit" id="waitlist-submit" class="btn" style="display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 28px;border-radius:50px;background:#14161B;color:#FFFFFF;border:none;cursor:pointer;font-weight:600;font-size:15px;white-space:nowrap">Join waitlist</button>
@@ -66,7 +73,7 @@ input:focus{outline:none;border-color:#335CFF !important;box-shadow:0 0 0 4px rg
 
 </div>
 
-<footer style="position:absolute;left:0;right:0;bottom:32px;z-index:1;text-align:center;font-size:13px;color:rgba(255,255,255,0.85);text-shadow:0 1px 4px rgba(20,22,27,0.5)">&copy; 2026 Venn &middot; <a href="/privacy.html" style="color:rgba(255,255,255,0.85);text-decoration:underline">Privacy</a> &middot; <a href="/terms.html" style="color:rgba(255,255,255,0.85);text-decoration:underline">Terms</a></footer>
+<footer class="in d4" style="position:absolute;left:0;right:0;bottom:32px;z-index:1;text-align:center;font-size:13px;color:rgba(255,255,255,0.85);text-shadow:0 1px 4px rgba(20,22,27,0.5)">&copy; 2026 Venn &middot; <a href="/privacy.html" style="color:rgba(255,255,255,0.85);text-decoration:underline">Privacy</a> &middot; <a href="/terms.html" style="color:rgba(255,255,255,0.85);text-decoration:underline">Terms</a></footer>
 
 </section>
 
