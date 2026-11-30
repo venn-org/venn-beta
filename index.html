@@ -136,9 +136,24 @@ a:hover .arr{transform:rotate(45deg)}
 .cue{animation:h-cue linear both;animation-timeline:scroll(root);animation-range:0 150px}
 }
 @media (prefers-reduced-motion: reduce){.herobg,h1.big.in,.live,.shine,.wheel,.grain,.heroout,.cue{animation:none !important}.uline path{stroke-dashoffset:0 !important;animation:none !important}}
+html.intro-lock{overflow:hidden}
+#intro-splash{position:fixed;inset:0;z-index:9999;background:#14161B;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .6s ease;cursor:pointer}
+#intro-splash.hide{opacity:0;pointer-events:none}
+.intro-mark{position:relative;width:88px;height:56px}
+.intro-mark span{position:absolute;top:0;width:56px;height:56px;border-radius:50%;mix-blend-mode:screen}
+.intro-mark .l{left:0;background:#335CFF;animation:intro-l .9s cubic-bezier(.22,1,.36,1) .15s both}
+.intro-mark .r{right:0;background:#8A5BFF;animation:intro-r .9s cubic-bezier(.22,1,.36,1) .15s both}
+@keyframes intro-l{from{transform:translateX(-64px);opacity:0}to{transform:translateX(0);opacity:1}}
+@keyframes intro-r{from{transform:translateX(64px);opacity:0}to{transform:translateX(0);opacity:1}}
+.intro-word{font-family:"Inter Tight",sans-serif;font-weight:700;font-size:26px;letter-spacing:-0.03em;color:#FFFFFF;animation:v-up .6s cubic-bezier(.22,1,.36,1) .55s both}
+@media (prefers-reduced-motion: reduce){#intro-splash{display:none !important}}
 </style>
 </head>
 <body>
+<div id="intro-splash" aria-hidden="true">
+<div class="intro-mark"><span class="l"></span><span class="r"></span></div>
+<div class="intro-word">venn</div>
+</div>
 <div style="font-family: 'Inter', system-ui, sans-serif; color: #14161B; width: 100%; background: #FCFCFD; padding: 12px; box-sizing: border-box">
 
 <section class="hero" style="position: relative; overflow: hidden; margin: -12px -12px 0; border-radius: 0; padding: 110px 24px 80px; min-height: 100vh; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; background: #928355">
@@ -353,6 +368,25 @@ a:hover .arr{transform:rotate(45deg)}
 </div>
 <script>
 document.addEventListener('touchstart', function(){}, {passive:true});
+(function(){
+  var splash = document.getElementById('intro-splash');
+  if(!splash) return;
+  if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches){
+    splash.remove();
+    return;
+  }
+  document.documentElement.classList.add('intro-lock');
+  var done = false;
+  function finish(){
+    if(done) return;
+    done = true;
+    document.documentElement.classList.remove('intro-lock');
+    splash.classList.add('hide');
+    setTimeout(function(){ splash.remove(); }, 650);
+  }
+  splash.addEventListener('click', finish);
+  setTimeout(finish, 2400);
+})();
 (function(){
   var stage = document.querySelector('.stage');
   if(!stage) return;
