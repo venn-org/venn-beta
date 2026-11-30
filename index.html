@@ -148,6 +148,10 @@ a:hover .arr{transform:rotate(45deg)}
 .cue{animation:h-cue linear both;animation-timeline:scroll(root);animation-range:0 150px}
 }
 @media (prefers-reduced-motion: reduce){.herobg,h1.big.in,.live,.shine,.wheel,.grain,.heroout,.cue{animation:none !important}.uline path{stroke-dashoffset:0 !important;animation:none !important}}
+.vmark{position:relative;display:inline-block;vertical-align:middle;flex-shrink:0}
+.vmark span{position:absolute;top:0;border-radius:50%}
+.vmark .l{left:0;background:#335CFF;opacity:0.92}
+.vmark .r{right:0;background:#8A5BFF;opacity:0.92}
 html.intro-lock{overflow:hidden}
 #intro-splash{position:fixed;inset:0;z-index:9999;background:#14161B;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .6s ease;cursor:pointer}
 #intro-splash.hide{opacity:0;pointer-events:none}
@@ -175,7 +179,7 @@ html.intro-lock{overflow:hidden}
 <div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20,22,27,0.22) 0%, rgba(20,22,27,0.16) 38%, rgba(20,22,27,0.20) 58%, rgba(20,22,27,0.55) 100%)"></div>
 
 <nav class="navin" aria-label="Main" style="position: fixed; top: 20px; left: 50%; transform: translateX(-50%); width: calc(100% - 40px); max-width: 1000px; z-index: 50; background: linear-gradient(135deg, rgba(255,255,255,0.28), rgba(255,255,255,0.08)); backdrop-filter: blur(18px) saturate(160%); -webkit-backdrop-filter: blur(18px) saturate(160%); border: 1px solid rgba(255,255,255,0.45); border-radius: 50px; padding: 8px 8px 8px 24px; box-sizing: border-box; display: flex; justify-content: space-between; align-items: center; box-shadow: inset 0 1px 0 rgba(255,255,255,0.6), 0 8px 32px rgba(20,22,27,0.12); transition: background .35s ease, box-shadow .35s ease, border-color .35s ease, top .35s ease">
-<a href="#top" style="font-weight: 700; font-size: 24px; letter-spacing: -0.04em; color: #14161B; text-decoration: none">venn</a>
+<a href="#top" style="display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 24px; letter-spacing: -0.04em; color: #14161B; text-decoration: none"><span class="vmark" aria-hidden="true" style="width: 34px; height: 22px"><span class="l" style="width: 22px; height: 22px"></span><span class="r" style="width: 22px; height: 22px"></span></span>venn</a>
 <div class="navlinks">
 <a href="#how" style="font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #14161B; text-decoration: none">HOW IT WORKS</a>
 <a href="#top" style="font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #14161B; text-decoration: none">WHY VENN</a>
@@ -362,7 +366,7 @@ html.intro-lock{overflow:hidden}
 <footer style="margin-top: 12px; background: #F2F3F7; border-radius: 28px; padding: 48px 40px 32px">
 <div class="foot">
 <div style="display: flex; flex-direction: column; gap: 10px">
-<span style="font-weight: 700; font-size: 26px; letter-spacing: -0.04em">venn</span>
+<span style="display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 26px; letter-spacing: -0.04em"><span class="vmark" aria-hidden="true" style="width: 38px; height: 25px"><span class="l" style="width: 25px; height: 25px"></span><span class="r" style="width: 25px; height: 25px"></span></span>venn</span>
 <span style="font-size: 14px; color: #5A6072; max-width: 300px; line-height: 1.5">Flatmate matching for Mumbai and Navi Mumbai.</span>
 </div>
 <div style="display: flex; flex-direction: column; gap: 10px; font-size: 14px">
