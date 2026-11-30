@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://venn-tau.vercel.app/</loc>
+    <loc>https://vennflat.site/</loc>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://venn-tau.vercel.app/privacy.html</loc>
+    <loc>https://vennflat.site/privacy.html</loc>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://venn-tau.vercel.app/terms.html</loc>
+    <loc>https://vennflat.site/terms.html</loc>
     <priority>0.3</priority>
   </url>
 </urlset>

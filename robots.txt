@@ -3,4 +3,4 @@ Allow: /
 Disallow: /onboarding.html
 Disallow: /signup.html
 
-Sitemap: https://venn-tau.vercel.app/sitemap.xml
+Sitemap: https://vennflat.site/sitemap.xml
